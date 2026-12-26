@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<HTML lang="fa" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>A W Creator Group.خدمات سیمکارت  </title>
+        <meta name="description" content="A W Creator Group .برنامه شمارش پول و معلومات سیمکارت">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: tahoma, arial, sans-serif;
+                background: #f4f7fb;
+                color: #222;
+                line-height: 1.8;
+            }
+            a {
+                text-decoration: none;
+            }
+            /* Header */
+            header {
+                background: #063b35;
+                color: white;
+                padding: 20px 8%;
+            }
+            .top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+            }
+            .logo span {
+                color: #31d6a0;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 22px;
+            }
+            nav a {
+                color: white;
+                font-size: 15px;
+            }
+            nav a :hover {
+                color: #31d6a0;
+            }
+            /* Hero */   
+            .hero {
+                background: linear-gradient(135deg, #063b35, #087c65);
+                color: white;
+                padding: 80px 8%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 40px;
+                flex-wrap: wrap;
+            }
+            .hero-content {
+                max-width: 600px;
+            }
+            .hero h1 {
+                font-size: 40px;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+            .hero p {
+                color: #e0f5ef;
+                font-size: 18px;
+                margin-bottom: 25px;
+            }
+            .btn {
+                display: inline-block;
+                padding: 12px 25px;
+                background: #31d6a0;
+                color: #053b35;
+                border-radius: 8px;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+            .btn:hover {
+                background: white;
+            }
+            .hero-box {
+                background: white;
+                color: #063b35;
+                padding: 35px;
+                border-radius: 20px;
+                width: 280px;
+                text-align: center;
+                box-shadow: 0 10px 30px #002d2580;
+            }
+            .hero-box h2 {
+                font-size: 25px;
+                margin-bottom: 10px;
+            }.hero-box p {
+                color: #555;
+                font-size: 15px;
+            }
+            /* general sections */
+            section {
+                padding: 56px 8%;
+            }
+            .section-title {
+                text-align: center;
+                margin-bottom: 40px;
+            }
+            .section-title h2 {
+                font-size: 30px;
+                color: #063b35;
+                margin-bottom: 10px;
+            }
+            .section-title p {
+                color: #777;
+            }
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+                gap: 25px;
+            }
+            .card {
+                background: white;
+                padding: 25px;
+                border-radius: 15px;
+                box-shadow: 0 4px 15px #0000000d;
+                transition: 0.3s;
+            }.card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px #00000018;
+            }
+            .card h3 {
+                color: #087c65;
+                margin-bottom: 15px;
+                font-size: 21px;
+            }
+            .card p {
+                color: #666;
+                margin-bottom: 15px;
+            }
+            .card a {
+                color: #087c65;
+                font-weight: bold;
+            }
+            /* Services */
+            .service-icon {
+                font-size: 38px;
+                margin-bottom: 15px;
+            }
+            /* network */
+            .network {
+                background: #eaf5f1;
+            }
+            .network-card {
+                text-align: center;
+                border-top: 5px solid #087c65;
+            }
+            .network-card h3 {
+                font-size: 24px;
+            }
+                    /* TEAM */
+    
+            .team-grid {
+                display: flex;
+                grid-template-columns: 3,1fr;
+                gap: 22px;
+            }
+    
+            .team-card {
+                text-align: center;
+                padding: 35px 22px;
+                transition: 0.35s;
+            }
+    
+            .team-card:hover {
+                transform: translateY(-8px);
+                ;
+                border-color: #00ffae;
+            }
+    
+            .profile-image {
+            width: 135px;
+            height: 135px;
+            padding: 5px;
+            border: 2px solid #00ffae;
+            border-radius: 50%;
+            margin: 0 auto 22px;
+            box-shadow: 0 0 25px rgba(0, 255, 174, 0.2);
+            }
+    
+            .profile-image img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+    
+            .team-card h3{
+                color: black;
+                font-size: 19px;
+                margin-bottom: 10px;
+            }
+    
+            .job-title {
+                color: #00ffae;
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+    
+            .team-card p {
+                font-size: 13px;
+                line-height: 2;
+                color: black;
+                margin: 20px 0;
+            }
+    
+            .skiils {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: px;
+            }
+    
+            .skills span {
+                font-size: 10px;
+                color: dimgray;
+                background: rgba(0, 255, 174, 0.1);
+                border: 1px solid rgba(0, 255, 174, 0.2);
+                padding: 7px 10px;
+                border-radius: 20px;
+            }
+    
+            /* app-section */
+            .menu {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            .app-section {
+                background: white;
+            }
+            .app-card {
+                max-width: 700px;
+                margin: auto;
+                text-align: center;
+                padding: 40px;
+                border-radius: 20px;
+                background: #f4f7f2;
+            }
+            .app-icon {
+                font-size: 60px;
+                margin-bottom: 15px;
+            }
+            .app-card h3 {
+                font-size: 26px;
+                color: #063b35;
+                margin-bottom: 30px;
+            }
+            .app-features {
+                list-style: none;
+                margin: 20px 0;
+            }
+            .app-features li {
+                margin: 8px 0;
+            }
+            .download-btn {
+                display: inline-block;
+                padding: 14px 30px;
+                background: #087c65;
+                color: white;
+                border-radius: 8px;
+                font-weight: bold;
+                margin-top: 15px;
+            }
+            .download-btn:hover {
+                background: #063b35;
+            }
+            .app-link{
+                margin-top: 25px;
+                padding: 15px;
+                background: white;
+                border-radius: 10px;
+                overflow-wrap: anywhere;
+            }
+            .app-link a {
+                color: #087c65;
+            }
+            /* about h2 */
+            .about {
+                background: #063b35;
+                color: white;
+                text-align: center;
+            }
+            .abuot h2 {
+                font-size: 30px;
+                margin-bottom: 20px;
+            }
+            .about p {
+                max-width: 750px;
+                margin: auto;
+                color: #0d7ee7;
+            }
+    
+            /* contact */
+            .contact {
+                background: #f4f7fb;
+            }
+            .contact-box {
+                background: white;
+                max-width: 700px;
+                margin: auto;
+                padding: 35px;
+                border-radius: 15px;
+                box-shadow: 0 4px 20px #0000000d;
+            }
+            .contact-box h2 {
+                color: #063b35;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            .contact-link {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-top: 25px;
+            }
+            .contact-link a {
+                display: inline-block;
+                padding: 12px 22px;
+                background: #087c65;
+                color: white;
+                border-radius: 8px;
+            }
+            .contact-link a:hover {
+                background: #063b35;
+            }
+            /* footer */
+            footer {
+                background: #323923;
+                color: white;
+                text-align: center;
+                padding: 25px;
+            }
+            footer p {
+                color: #b7d7ce;
+            }
+            /* Mobile */
+            @media (max-width: 700px) {
+                header {
+                    padding: 20px 6%;
+                }
+                .hero {
+                    padding: 50px 6%;
+                }
+                .hero h1 {
+                    font-size: 28px;
+                }
+                .hero-box{
+                    width: 100px;
+                }
+                nav {
+                    gap: 12px;
+                }
+                section {
+                    padding: 45px 6%;
+                }
+                .app-card {
+                    padding: 25px 15%;
+                }
+            }
+            /* Responsive fixes */
+            body { overflow-x: hidden; }
+            img { max-width: 100%; height: auto; }
+            .team-grid { display: flex; flex-wrap: wrap; align-items: stretch; }
+            .team-card { flex: 1 1 250px; min-width: 0; }
+            .skills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+            .skills span { overflow-wrap: anywhere; }
+            .hero-box { max-width: 100%; }
+            .app-card { width: 100%; }
+            .contact-box { width: 100%; }
+            nav a:hover { color: #31d6a0; }
+            @media (max-width: 700px) {
+                .top { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+                .logo { font-size: 21px; }
+                nav { width: 100%; justify-content: center; gap: 8px 15px; }
+                nav a { font-size: 14px; }
+                img[src="logo.png"] { float: none !important; display: block; width: min(190px, 65vw) !important; height: auto !important; margin: 20px auto !important; }
+                .hero { padding: 38px 6%; flex-direction: column; text-align: center; gap: 24px; }
+                .hero-content { width: 100%; }
+                .hero h1 { font-size: clamp(24px, 6vw, 30px); }
+                .hero p { font-size: 16px; }
+                .hero-box { width: 100% !important; padding: 24px 18px; }
+                section { padding: 38px 6%; }
+                .section-title h2, .section-heading h2 { font-size: 25px; }
+                .cards { grid-template-columns: 1fr; gap: 16px; }
+                .team-grid { flex-direction: column; }
+                .team-card { width: 100%; }
+                .app-card { padding: 25px 16px; }
+                .app-card h3 { font-size: 22px; }
+                .contact-box { padding: 25px 16px; }
+                .contact-link { flex-direction: column; }
+                .contact-link a { text-align: center; }
+            }
+            @media (min-width: 701px) and (max-width: 950px) {
+                .team-card { flex-basis: 45%; }
+                .hero h1 { font-size: 34px; }
+            }
+    </style>
+    </head>
+<body>
+    <!--HEADER-->
+<header>
+    <div class="top">
+        <div class="logo">
+            A W <span>Creator Group</span>
+    </div>
+    <nav>
+        <a href="#home">صفحه اصلی </a>
+        <a href="#services">خدمات</a>
+        <a href="#app">برنامه ما</a>
+        <a href="#about">در باره ما</a>
+        <a href="#contact">تماس</a>
+    </nav>
+    </div>
+</header>
+<!--Main Hero-->
+<img src="logo.png" align="left" style="width: 300px; height: 300px; border-radius: 50%; margin-left: 40px;">
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>خدمات هوشمند سیمکارت در یکجا</h1>
+        <p>شمارش پول معلومات سیمکارت ها و خدمات مخابراتی با برنامه اندروید Sim count & tools</p>
+        <a href="#app" class="btn">مشاهده برنامه</a>
+    </div>
+    <div class="hero-box">
+        <h2>A W Creator Group</h2>
+        <p>سازنده برنامه های کاربردی و خدمات دیجیتالی</p>
+        <hr style="margin: 20px 0;">
+        <p>برنامه اندروید خدمات سیم کارت</p>
+    </div>
+</div>
+<!--services-->
+<section id="services">
+    <div class="section-title">
+        <h2>خدمات ما</h2>
+        <p>امکانات برنامه سیم کارت</p>
+    </div>
+    <div class="cards">
+        <div class="card">
+            <div class="service-icon">
+             </div>
+             <h3>شمارش پول </h3>
+             <p>محاسبه مقدار پول وشمارش ازدیاد کردت کارت به شکل دقیق</p>
+        </div>
+        <div class="card">
+            <div class="service-icon">
+            </div>
+            <h3>معلومات سیم کارت</h3>
+            <p>دریافت معلومات در باره بسته های سیم کارت و شبکه ها </p>
+        </div>
+        <div class="card">
+            <div class="service-icon">   
+            </div>
+            <h3> خدمات مخابراتی </h3>
+            <p>معرفی خدمات و معلومات شبکه هی مخابراتی افغانستان</p>
+        </div>
+        <div class="card">
+            <div class="service-icon">
+            </div>
+            <h3>شماره های ایمرجنسی </h3>
+            <p>موجودیت شماره های عاجل پلیس اطفایه امبولانس وغیره</p>
+        </div>
+    </div>
+</section>
+<!--network-->
+<section class="network" id="networks">
+    <div class="section-tilte">
+        <h2>شبکه های مخابراتی</h2>
+        <p>معلومات شبکه های مخابراتی افغانستان</p>
+    </div>
+    <div class="cards">
+        <div class="card network-card">
+            <h3>روشن</h3>
+            <p>معلومات سیم کارت روشن </p>
+        </div>
+        <div class="card network-card">
+            <h3>افغان بیسیم </h3>
+            <p>معلومات سیم کارت افغان بیسیم</p>
+        </div>
+        <div class="card network-card">
+            <h3>اتصالات یا e& </h3>
+            <p>معلومات سیم کارت اتصالات</p>
+        </div>
+        <div class="card network-card">
+            <h3>سلام</h3>
+            <p>معلومات سیم کارت سلام</p>
+        </div>
+        <div class="card network-card">
+            <h3>اتوما</h3>
+            <p>معلومات سیم کارت اتوما</p>
+        </div>
+    </div>
+</section>
+        <!--TEAM-->
+        <section class="section" id="team">
+            <div class="section-heading">
+                <span>OUR PROFESSIONAL TEAM</span>
+                <h2>اعضای گروه ما</h2>
+                <p>تیمی از علاقه مندان تکنالوژی و طراحی</p>
+            </div>
+            <div class="team-grid">
+                <article class="glass team-card">
+                    <div class="profile-image">
+                        <img src="bashirfrotan.png" alt="بشیر احمد فروتن">
+                    </div>
+                    <h3>بشیراحمد فروتن</h3>
+                    <span class="job-tile">WEB DEVELOPER</span>
+                    <P>مسئول طراحی وبسایت .مشکل یابی و ساخت صفحات مدرن و تربیت ربات</P>
+                    <div class="skills">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JAVA SCRIPT</span>
+                        <span>PHYTON</span>
+                        <span>PHP</span>
+                        <span>WEB DESIGN</span>
+                    </div>
+                </article>
+                <article class="glass team-card">
+                    <div class="profile-image">
+                        <img src="rahimroshan.png" alt="رحیم روشن">
+                    </div>
+                    <h3>رحیم روشن</h3>
+                    <span class="job-tile">APP DEVELOPER</span>
+                    <P>مسئول طراحی و توسعه اپلیکیشن های موبایل و تربیت ربات</P>
+                    <div class="skills">
+                        <span>KOTLIN</span>
+                        <span>ANDROID STUDIO</span>
+                        <span>PHYTON</span>
+                        <span>APP DESIGN</span>
+                    </div>
+                </article>
+                <article class="glass team-card">
+                    <div class="profile-image">
+                        <img src="salimnoori.png" alt="سلیم نوری">
+                    </div>
+                    <h3>سلیم نوری</h3>
+                    <span class="job-tile">GRAPHIC DESIGNER</span>
+                    <P>مسئول طراحی گرافیکی ساخت تصایور لوگو و هویت بصری</P>
+                    <div class="skills">
+                        <span>PHOTOSHOP</span>
+                        <span>THYPOGRAHY</span>
+                        <span>KRITA</span>
+                        <span>DREATIVE DESIGNER</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+<!--Android Application-->
+<section class="app-section" id="app">
+    <div class="section-title">
+        <h2>برنامه اندروید ما</h2>
+        <p>A W Creator Group برنامه خدمات سیم کارت</p>
+    </div>
+    <div class="app-card">
+        <div class="app-card"></div>
+        <h3>برنامه خدمات سیم کارت</h3>
+        <p>برنامه یی برای شمارش دریافت پول و دریافت معلومات سیم کارت</p>
+        <ul class="app-features">
+            <li><span>&#10003</span>شمارش مقدار پول</li>
+            <li><span>&#10003</span>معلومات سیم کارت ها </li>
+            <li><span>&#10003</span>استفاده آسان</li>
+            <li><span>&#10003</span>قابل نصب روی اندروید</li>
+            <li><span>&#10003</span>شماره های اورژانسی</li>
+        </ul>
+    <!--doenload button-->
+    <a href="https://github.com/awcreatergeroup-beep/Sim-count-tools-apk/raw/refs/heads/main/Sim%20Count%20&%20Tools.apk" class="download-btn" download>دانلود برنامه اندروید</a>
+    <p style="margin-top: 15px;">13MB حجم برنامه</p>
+    <!--Application link-->
+    <div class="app-link">
+        <h3>لینک برنامه</h3>
+        <p>برای دانلود مستقیم برنامه از لینک زیر استفاده کنید</p>
+        <a href="https://github.com/awcreatergeroup-beep/Sim-count-tools-apk/raw/refs/heads/main/Sim%20Count%20&%20Tools.apk" Download>دانلود مستقیم برنامه</a>
+    </div>
+    </div>
+</section>
+<!--about-->
+<section class="about" id="about">
+    <h2>در باره ما</h2>
+        <br>
+        <h3>در باره سازنده</h3>
+        <p> این برنامه به سرپرستی تنظیم<b>رحیم روشن </b> و گروه A W Creator Group ساخته شده است </p>
+        <p>طراح برنامه نویسی ساخت اپلیکیشن و هوش مصنوعی تربیت ربات</p>
+        </section>
+        <!--Contact-->
+        <section class="contact" id="contact">
+            <div class="contact-box">
+                <h2>تماس با ما</h2>
+                <p>برای دریافت معلومات بیشتر از لینک زیر استفاده کنید</p>
+                <div class="contact-link">
+                    <!--+93776565746-->
+                    <a href="tel:+93776565746">تماس مستقیم</a>
+                    <!--+93776565746-->
+                    <a href="https://wa.me/+93776565746" target="_blank" rel="noopener">واتساپ</a>
+                    <!--ایمیل-->
+                    <a href="mailto:yuor @email.com">ایمیل</a>
+                </div>
+                <br>
+                <p>آدرس:کابل,افغانستان</p>
+            </div>
+        </section>
+        <!--Footer-->
+        <footer>
+            <p><span>&copy;</span>2026 A W Creator Group</p>
+            <p>تمام حقوق محفوظ است </p>
+        </footer>
+</body>
+</HTML>
